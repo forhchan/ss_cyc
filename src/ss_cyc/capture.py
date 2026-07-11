@@ -48,15 +48,11 @@ class WindowCapture:
                 w = win_rect[2] - win_rect[0]
                 h = win_rect[3] - win_rect[1]
                 start_x, start_y, screen_w, screen_h = (0, 0, w, h)
-                border_pixels = 0
-                titlebar_pixels = 0
                 self._init_offset_variables()
                 self._update_offset_variables(screen_w, screen_h)
             else:
                 hwnd = self.hwnd
                 w, h = self.w, self.h
-                border_pixels = self.border_pixels
-                titlebar_pixels = self.titlebar_pixels
 
                 if xywh:
                     start_x, start_y, screen_w, screen_h = xywh
@@ -76,7 +72,7 @@ class WindowCapture:
                 (-start_x, -start_y),
                 (w, h),
                 dcObj,
-                (border_pixels, titlebar_pixels),
+                (0, 0),
                 win32con.SRCCOPY,
             )
 
