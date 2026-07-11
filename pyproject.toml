@@ -1,7 +1,21 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
 [project]
-name = "ss-cyc"
+name = "ss_cyc"
 version = "0.1.0"
-description = "Add your description here"
+description = "A Python package scaffold for ss_cyc."
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+    "keyboard>=0.13.5",
+    "numpy>=1.26",
+    "pywin32>=312; platform_system == 'Windows'",
+]
+
+[project.scripts]
+ss-cyc = "ss_cyc.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
