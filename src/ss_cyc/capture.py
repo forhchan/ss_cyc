@@ -32,8 +32,7 @@ class WindowCapture:
         self.temp_offset_center_y = self.temp_offset_y + screen_h // 2
 
     def _screenshot(
-        self, xywh: list = None, save: bool = False, full_screen_capture: bool = False
-    ):
+        self, xywh: list = None, save: bool = False):
         """
         setting screenshot [x, y, w, h]
         When saving the screenshot
@@ -41,27 +40,20 @@ class WindowCapture:
         Save : True
         fullscreenshot : if not set anything
         """
+        hwnd = win32gui.GetDesktopWindow()
+        win_rect = win32gui.GetWindowRect(hwnd)
+        w = win_rect[2] - win_rect[0]
+        h = win_rect[3] - win_rect[1]
+        
         try:
-            if full_screen_capture:
-                hwnd = win32gui.GetDesktopWindow()
-                win_rect = win32gui.GetWindowRect(hwnd)
-                w = win_rect[2] - win_rect[0]
-                h = win_rect[3] - win_rect[1]
+            if not xywh:
                 start_x, start_y, screen_w, screen_h = (0, 0, w, h)
-                self._init_offset_variables()
-                self._update_offset_variables(screen_w, screen_h)
             else:
-                hwnd = self.hwnd
-                w, h = self.w, self.h
-
-                if xywh:
-                    start_x, start_y, screen_w, screen_h = xywh
-                    self._update_offset_variables(screen_w, screen_h, start_x, start_y)
-                else:
-                    start_x, start_y = 0, 0
-                    screen_w, screen_h = w, h
-                    self._update_offset_variables(screen_w, screen_h)
-
+                start_x, start_y, screen_w, screen_h = xywh
+                    
+            self._init_offset_variables()
+            self._update_offset_variables(screen_w, screen_h, start_x, start_y)
+                
             wDC = win32gui.GetWindowDC(hwnd)
             dcObj = win32ui.CreateDCFromHandle(wDC)
             cDC = dcObj.CreateCompatibleDC()
