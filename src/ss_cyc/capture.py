@@ -49,6 +49,12 @@ class WindowCapture:
             if not xywh:
                 start_x, start_y, screen_w, screen_h = (0, 0, w, h)
             else:
+                xx, yy, ww, hh, = xywh
+                if ww == 0:
+                    ww = w - xx
+                if hh == 0:
+                    hh = h - yy
+                xywh = [xx, yy, ww, hh]
                 start_x, start_y, screen_w, screen_h = xywh
                     
             self._init_offset_variables()
